@@ -1,30 +1,44 @@
 {
+  // F5 runners multiplataforma (macOS / Windows / Linux).
+  //  - "Run": compila y ejecuta el kernel en QEMU (`cargo run` -> bootimage runner).
+  //           Usa el tipo "node-terminal" (integrado en VS Code), no requiere extensiones.
+  //  - "Debug": levanta QEMU con gdbstub (-s -S, puerto 1234) y adjunta LLDB
+  //           (extension CodeLLDB: vadimcn.vscode-lldb) con los simbolos del kernel.
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Run kernel in QEMU",
-      "type": "lldb",
+      "name": "Run kernel (QEMU, debug)",
+      "type": "node-terminal",
       "request": "launch",
-      "program": "/usr/bin/qemu-system-x86_64",
-      "windows": {
-        "program": "C:\\Program Files\\qemu\\qemu-system-x86_64.exe"
-      },
-      "args": [
-        "-drive",
-        "format=raw,file=${workspaceFolder}/target/x86_64-hft/debug/bootimage-kernel_ptechos.bin"
-      ],
-      "stopAtEntry": false,
       "cwd": "${workspaceFolder}",
-      "console": "externalTerminal",
-      "MIMode": "gdb",
-      "miDebuggerPath": "gdb",
-      "setupCommands": [
-        {
-          "description": "Enable pretty-printing for gdb",
-          "text": "-enable-pretty-printing",
-          "ignoreFailures": true
-        }
-      ]
+      "command": "cargo run",
+      "windows": {
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"${workspaceFolder}\\run.ps1\""
+      }
+    },
+    {
+      "name": "Run kernel (QEMU, release)",
+      "type": "node-terminal",
+      "request": "launch",
+      "cwd": "${workspaceFolder}",
+      "command": "cargo run --release",
+      "windows": {
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"${workspaceFolder}\\run.ps1\" -Release"
+      }
+    },
+    {
+      "name": "Debug kernel (QEMU + LLDB)",
+      "type": "lldb",
+      "request": "custom",
+      "preLaunchTask": "qemu: start gdb server",
+      "postDebugTask": "qemu: stop",
+      "targetCreateCommands": [
+        "target create --arch x86_64 \"${workspaceFolder}/target/x86_64-hft/debug/kernel_ptechos\""
+      ],
+      "processCreateCommands": [
+        "gdb-remote localhost:1234"
+      ],
+      "sourceLanguages": ["rust"]
     }
   ]
 }

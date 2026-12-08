@@ -9,17 +9,76 @@
         "kind": "build",
         "isDefault": true
       },
-      "problemMatcher": []
+      "problemMatcher": ["$rustc"]
+    },
+    {
+      "label": "Build bootimage (release)",
+      "type": "shell",
+      "command": "cargo bootimage --release --target x86_64-hft.json",
+      "group": "build",
+      "problemMatcher": ["$rustc"]
     },
     {
       "label": "Run kernel in QEMU",
       "type": "shell",
       "command": "cargo run",
-      "options": {
-        "env": {
-          "PATH": "${env:PATH};C:\\Program Files\\qemu"
+      "windows": {
+        "options": {
+          "env": {
+            "PATH": "${env:PATH};C:\\Program Files\\qemu"
+          }
         }
       },
+      "problemMatcher": []
+    },
+    {
+      // QEMU congelado al arrancar (-S) esperando al debugger en localhost:1234 (-s).
+      // El echo inicial marca la tarea como "lista" para que F5 adjunte LLDB.
+      "label": "qemu: start gdb server",
+      "dependsOn": "Build bootimage",
+      "type": "shell",
+      "isBackground": true,
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "shell": {
+          "executable": "/bin/sh",
+          "args": ["-c"]
+        }
+      },
+      "command": "echo 'QEMU gdbstub listo en :1234' && exec qemu-system-x86_64 -drive format=raw,file=target/x86_64-hft/debug/bootimage-kernel_ptechos.bin -serial stdio -no-reboot -s -S",
+      "windows": {
+        "options": {
+          "cwd": "${workspaceFolder}",
+          "shell": {
+            "executable": "powershell.exe",
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-Command"]
+          },
+          "env": {
+            "PATH": "${env:PATH};C:\\Program Files\\qemu"
+          }
+        },
+        "command": "Write-Output 'QEMU gdbstub listo en :1234'; qemu-system-x86_64 -drive format=raw,file=target/x86_64-hft/debug/bootimage-kernel_ptechos.bin -serial stdio -no-reboot -s -S"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      },
+      "problemMatcher": {
+        "owner": "qemu",
+        "pattern": {
+          "regexp": "^__never_matches__$"
+        },
+        "background": {
+          "activeAtBeginning": true,
+          "beginsPattern": "QEMU gdbstub listo",
+          "endsPattern": "QEMU gdbstub listo"
+        }
+      }
+    },
+    {
+      "label": "qemu: stop",
+      "type": "shell",
+      "command": "echo ${input:terminateQemu}",
       "problemMatcher": []
     },
     {
@@ -27,6 +86,26 @@
       "type": "shell",
       "command": "powershell -ExecutionPolicy Bypass -File \"${workspaceFolder}/windows_precompile.ps1\"",
       "problemMatcher": []
+    },
+    {
+      "label": "Setup macOS Environment",
+      "type": "shell",
+      "command": "sh \"${workspaceFolder}/macos_precompile.sh\"",
+      "problemMatcher": []
+    },
+    {
+      "label": "Setup Linux Environment",
+      "type": "shell",
+      "command": "sh \"${workspaceFolder}/ubuntu_preecompile.sh\"",
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "terminateQemu",
+      "type": "command",
+      "command": "workbench.action.tasks.terminate",
+      "args": "qemu: start gdb server"
     }
   ]
 }
