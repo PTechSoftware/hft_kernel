@@ -1,8 +1,27 @@
-# Hoja de ruta de kernel_ptechos
+# Curso guiado: construir kernel_ptechos
 
-Esta carpeta es el plan de desarrollo del kernel: qué componentes faltan, en qué
-orden conviene hacerlos y cómo encarar cada uno. Cada archivo es una etapa. Están
-numerados en el orden recomendado, porque cada etapa usa lo que dejó la anterior.
+Esta carpeta es a la vez el plan de desarrollo del kernel y un curso para
+aprender a construirlo. Cada archivo es una lección: explica la teoría que hace
+falta, guía la implementación paso a paso, propone ejercicios y preguntas de
+autoevaluación, y cierra con la bibliografía para profundizar. Están numeradas
+en el orden recomendado, porque cada una usa lo que dejó la anterior.
+
+La lección [00](00-fundamentos.md) no agrega código: explica en detalle lo que el
+kernel ya hace (arranque, GDT, IDT, PIC, VGA). Conviene empezar por ahí aunque el
+código ya funcione.
+
+## Manual integrado (Markdown y PDF)
+
+Todas las lecciones, el glosario y la bibliografía están unidos en un solo
+archivo, [MANUAL.md](MANUAL.md), y en un PDF con índice, marcadores y links
+internos: [kernel_ptechos-manual.pdf](kernel_ptechos-manual.pdf). Los dos se
+generan con un script; después de editar una lección hay que volver a correrlo:
+
+```bash
+pip install markdown-it-py mdit-py-plugins pygments   # una sola vez
+python3 doc/build_manual.py            # MANUAL.md + PDF (usa Chrome/Chromium headless)
+python3 doc/build_manual.py --md-only  # solo MANUAL.md
+```
 
 ## Dónde está parado el proyecto hoy
 
@@ -31,6 +50,7 @@ depende de ella.
 
 | # | Etapa | Por qué va acá |
 |---|---|---|
+| 00 | [Fundamentos: lo que ya está hecho](00-fundamentos.md) | Entender a fondo arranque, segmentación, interrupciones y PIC antes de seguir |
 | 01 | [Base: serie, logging, tests y correcciones](01-base-debug-y-tests.md) | Sin salida serie ni tests, depurar todo lo demás es a ciegas |
 | 02 | [Memoria física](02-memoria-fisica.md) | Todo lo que sigue necesita pedir frames |
 | 03 | [Paginación y memoria virtual](03-paginacion.md) | Necesaria para mapear heap, pilas y dispositivos |
@@ -47,23 +67,63 @@ depende de ella.
 | 14 | [Red](14-red.md) | Driver de placa + protocolos + sockets |
 | 15 | [Rendimiento y baja latencia](15-baja-latencia.md) | Opcional: medir y afinar cuando lo anterior funciona |
 
-Además: [recursos.md](recursos.md) con bibliografía y [glosario.md](glosario.md).
+Además: [recursos.md](recursos.md) con la bibliografía completa del curso y
+[glosario.md](glosario.md).
+
+## Módulos
+
+Las lecciones se agrupan en módulos temáticos. Cada módulo tiene un texto de
+cabecera que conviene leer en paralelo:
+
+| Módulo | Lecciones | Tema | Texto de cabecera |
+|---|---|---|---|
+| I. Fundamentos | 00, 01 | Arranque, interrupciones, depuración | *Writing an OS in Rust* + Intel SDM Vol. 3A |
+| II. Memoria | 02, 03, 04 | Frames, paginación, heap | OSTEP, parte *Virtualization* (memoria) |
+| III. Interrupciones y tiempo | 05, 06 | APIC, ACPI, relojes y timers | OSDev Wiki + Intel SDM (APIC, TSC) |
+| IV. Concurrencia | 07, 08 | Tareas, scheduler, locks | OSTEP, parte *Concurrency* + *Rust Atomics and Locks* |
+| V. Plataforma | 09, 10 | UEFI, multiprocesador | Especificación de Limine + Intel SDM (MP) |
+| VI. Procesos | 11 | Ring 3, syscalls, ELF | xv6 book + OSTEP (*Limited Direct Execution*) |
+| VII. Entrada/salida | 12, 13, 14 | PCI, disco, sistema de archivos, red | *Linux Device Drivers* + VIRTIO spec + *TCP/IP Illustrated* |
+| VIII. Rendimiento | 15 | Latencia y jitter (opcional) | Drepper + Gregg, *Systems Performance* |
+
+## Método de estudio
+
+Para cada lección:
+
+1. **Leer la sección *Lectura previa*** antes de tocar código. Son pocas páginas
+   y concretas; ahorran horas de depuración.
+2. **Leer la *Teoría*** con el manual de referencia abierto al lado. Los formatos
+   de bits y registros conviene verificarlos en la fuente (Intel SDM, la
+   especificación correspondiente) al menos una vez.
+3. **Hacer la *Práctica guiada*** en orden, con un commit por paso. Primero la
+   versión más simple que funcione.
+4. **Correr *Cómo probarlo*** y escribir esos tests antes de pasar de paso.
+5. **Responder la *Autoevaluación*** sin mirar las respuestas. Si fallás más de
+   dos, releer la teoría.
+6. **Ejercicios**: los básicos son obligatorios; los intermedios, muy
+   recomendables; los avanzados son para cuando quieras profundizar en el tema.
+7. **Bibliografía**: la *esencial* se lee; la *complementaria* y los *papers* se
+   consultan cuando un tema te interesa o te traba.
+
+Una biblioteca mínima para todo el curso, toda gratuita en línea: *Writing an OS
+in Rust*, *OSTEP*, el *xv6 book*, la *OSDev Wiki*, *Rust Atomics and Locks* y los
+manuales de Intel o AMD. El resto está detallado en [recursos.md](recursos.md).
 
 ## Mapa de dependencias
 
 ```
-01 base ──► 02 mem. física ──► 03 paginación ──► 04 heap ─┬─► 07 scheduler ──► 08 sync ─┬─► 10 SMP
-                                                          │         ▲                   │
-                                                          ├─► 05 ACPI/APIC ──► 06 tiempo│
-                                                          │         │                   └─► 11 userspace
-                                                          │         ▼
-                                                          └─► 12 PCI ──► 13 disco/FS
-                                                                    └──► 14 red
+00 fundamentos ──► 01 base ──► 02 mem. física ──► 03 paginación ──► 04 heap ─┬─► 07 scheduler ──► 08 sync ─┬─► 10 SMP
+                                                                            │         ▲                   │
+                                                                            ├─► 05 ACPI/APIC ──► 06 tiempo│
+                                                                            │         │                   └─► 11 userspace
+                                                                            │         ▼
+                                                                            └─► 12 PCI ──► 13 disco/FS
+                                                                                      └──► 14 red
 09 arranque moderno: en cualquier momento después de 04, pero antes de 10
 15 rendimiento: opcional, al final
 ```
 
-Lo único estrictamente lineal es 01 → 02 → 03 → 04. Después hay libertad. Dos
+Lo único estrictamente lineal es 00 → 01 → 02 → 03 → 04. Después hay libertad. Dos
 variantes razonables:
 
 - **Llegar antes a programas de usuario**: saltear 09 y 10 por ahora e ir
@@ -91,14 +151,19 @@ etapa 11:
 
 ## Cómo usar cada documento
 
-Todos tienen la misma estructura:
+Todas las lecciones tienen la misma estructura:
 
-1. **Objetivo**: qué queda funcionando al terminar.
-2. **Conceptos**: lo que hay que entender antes de escribir código.
-3. **Pasos**: el orden de implementación, de lo más simple a lo más completo.
-4. **Cómo probarlo**: una verificación concreta.
-5. **Errores típicos**: lo que suele salir mal.
-6. **Listo cuando**: criterio para pasar a la etapa siguiente.
+1. **Cabecera**: prerrequisitos, archivos que se tocan y dificultad.
+2. **Objetivos de aprendizaje**: qué vas a saber hacer al terminar.
+3. **Lectura previa**: capítulos concretos para leer antes de empezar.
+4. **Teoría**: formatos de registros y estructuras, algoritmos, diagramas.
+5. **Práctica guiada**: el orden de implementación, de lo más simple a lo más completo.
+6. **Cómo probarlo**: una verificación concreta.
+7. **Errores típicos**: lo que suele salir mal.
+8. **Ejercicios**: básicos, intermedios y avanzados.
+9. **Autoevaluación**: preguntas con la respuesta oculta.
+10. **Listo cuando**: criterio para pasar a la lección siguiente.
+11. **Bibliografía**: esencial, complementaria, papers y código para leer.
 
 Regla general: en cada etapa hacé primero la versión más tonta que funcione
 (asignador que nunca libera, scheduler round-robin, red por polling) y recién
