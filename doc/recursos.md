@@ -86,7 +86,7 @@ Si solo vas a leer una cosa por módulo, que sea esta:
 - **John L. Hennessy y David A. Patterson, *Computer Architecture: A Quantitative
   Approach***, 6.ª ed. (Morgan Kaufmann, 2017). Jerarquía de memoria, coherencia,
   ejecución fuera de orden.
-- **Daniel J. Sorin, Mark D. Hill y David A. Wood, *A Primer on Memory
+- **Vijay Nagarajan, Daniel J. Sorin, Mark D. Hill y David A. Wood, *A Primer on Memory
   Consistency and Cache Coherence***, 2.ª ed. (Morgan & Claypool, 2020). Qué
   garantiza el hardware al compartir memoria entre núcleos.
 - **John R. Levine, *Linkers and Loaders*** (Morgan Kaufmann, 1999). ELF,
@@ -289,3 +289,88 @@ Si solo vas a leer una cosa por módulo, que sea esta:
 - **OSDev Wiki** (`wiki.osdev.org`) y su foro: la referencia más completa sobre
   hardware de PC desde el punto de vista del que escribe un kernel. Desparejo en
   calidad: contrastar con la especificación cuando algo no cierra.
+
+## Lista de libros para seguimiento
+
+Solo libros, sin papers, especificaciones, RFC ni manuales de fabricantes. Los
+**requeridos** alcanzan para hacer el curso completo; los **opcionales** sirven
+para profundizar en un tema. La columna *Estado* es para que marques tu
+avance (☐ pendiente, ◐ leyendo, ☑ leído).
+
+### Requeridos
+
+| # | Título | Autores | Edición · Editorial · Año | Gratis | Lecciones | Estado |
+|---|---|---|---|---|---|---|
+| R1 | *Writing an OS in Rust* | Philipp Oppermann | 2.ª ed. · `os.phil-opp.com` (serie en línea) | Sí | 00–04, 07 | ☐ |
+| R2 | *Operating Systems: Three Easy Pieces* | Remzi H. Arpaci-Dusseau, Andrea C. Arpaci-Dusseau | Arpaci-Dusseau Books · `ostep.org` (edición en línea) | Sí | 00, 02–04, 07, 08, 11, 13 | ☐ |
+| R3 | *xv6: a simple, Unix-like teaching operating system* | Russ Cox, M. Frans Kaashoek, Robert Morris | Edición RISC-V · MIT · `pdos.csail.mit.edu/6.1810` | Sí | 00, 03, 07, 08, 11, 13 | ☐ |
+| R4 | *Computer Systems: A Programmer's Perspective* | Randal E. Bryant, David R. O'Hallaron | 3.ª ed. · Pearson · 2015 | No | 00, 03, 11 | ☐ |
+| R5 | *Rust Atomics and Locks: Low-Level Concurrency in Practice* | Mara Bos | 1.ª ed. · O'Reilly · 2023 | Sí (`marabos.nl/atomics`) | 08, 10 | ☐ |
+| R6 | *Is Parallel Programming Hard, And, If So, What Can You Do About It?* | Paul E. McKenney | Edición en línea · kernel.org (*perfbook*) | Sí | 08, 10, 15 | ☐ |
+| R7 | *TCP/IP Illustrated, Volume 1: The Protocols* | Kevin R. Fall, W. Richard Stevens | 2.ª ed. · Addison-Wesley · 2011 | No | 14 | ☐ |
+
+### Opcionales
+
+**Sistemas operativos en general**
+
+| # | Título | Autores | Edición · Editorial · Año | Gratis | Lecciones | Estado |
+|---|---|---|---|---|---|---|
+| O1 | *Modern Operating Systems* | Andrew S. Tanenbaum, Herbert Bos | 4.ª ed. · Pearson · 2014 | No | General | ☐ |
+| O2 | *Operating System Concepts* | Abraham Silberschatz, Peter Baer Galvin, Greg Gagne | 10.ª ed. · Wiley · 2018 | No | General | ☐ |
+| O3 | *Operating Systems: Principles and Practice* | Thomas Anderson, Michael Dahlin | 2.ª ed. · Recursive Books · 2014 | No | 08, 13 | ☐ |
+| O4 | *The Design of the UNIX Operating System* | Maurice J. Bach | 1.ª ed. · Prentice Hall · 1986 | No | 11, 13 | ☐ |
+| O5 | *Lions' Commentary on UNIX 6th Edition, with Source Code* | John Lions | Reedición · Peer-to-Peer Communications · 1996 | No | 11, 13 | ☐ |
+| O6 | *The Design and Implementation of the FreeBSD Operating System* | Marshall Kirk McKusick, George V. Neville-Neil, Robert N. M. Watson | 2.ª ed. · Addison-Wesley · 2014 | No | 07, 11–14 | ☐ |
+
+**Kernel Linux**
+
+| # | Título | Autores | Edición · Editorial · Año | Gratis | Lecciones | Estado |
+|---|---|---|---|---|---|---|
+| O7 | *Linux Kernel Development* | Robert Love | 3.ª ed. · Addison-Wesley · 2010 | No | 04, 06–08, 11, 13 | ☐ |
+| O8 | *Understanding the Linux Kernel* | Daniel P. Bovet, Marco Cesati | 3.ª ed. · O'Reilly · 2005 | No | 03–05, 07, 11 | ☐ |
+| O9 | *Understanding the Linux Virtual Memory Manager* | Mel Gorman | 1.ª ed. · Prentice Hall · 2004 | Sí | 02–04 | ☐ |
+| O10 | *Linux Device Drivers* | Jonathan Corbet, Alessandro Rubini, Greg Kroah-Hartman | 3.ª ed. · O'Reilly · 2005 | Sí | 12–14 | ☐ |
+
+**Arquitectura y bajo nivel**
+
+| # | Título | Autores | Edición · Editorial · Año | Gratis | Lecciones | Estado |
+|---|---|---|---|---|---|---|
+| O11 | *Computer Architecture: A Quantitative Approach* | John L. Hennessy, David A. Patterson | 6.ª ed. · Morgan Kaufmann · 2017 | No | 03, 10, 15 | ☐ |
+| O12 | *A Primer on Memory Consistency and Cache Coherence* | Vijay Nagarajan, Daniel J. Sorin, Mark D. Hill, David A. Wood | 2.ª ed. · Morgan & Claypool · 2020 | No | 08, 10 | ☐ |
+| O13 | *Architectural and Operating System Support for Virtual Memory* | Abhishek Bhattacharjee, Daniel Lustig | 1.ª ed. · Morgan & Claypool · 2017 | No | 03, 15 | ☐ |
+| O14 | *Linkers and Loaders* | John R. Levine | 1.ª ed. · Morgan Kaufmann · 1999 | No | 09, 11 | ☐ |
+| O15 | *PCI Express System Architecture* | Ravi Budruk, Don Anderson, Tom Shanley | 1.ª ed. · MindShare / Addison-Wesley · 2003 | No | 12 | ☐ |
+| O16 | *The Art of Computer Programming, Vol. 1: Fundamental Algorithms* (§2.5) | Donald E. Knuth | 3.ª ed. · Addison-Wesley · 1997 | No | 02, 04 | ☐ |
+
+**Rust**
+
+| # | Título | Autores | Edición · Editorial · Año | Gratis | Lecciones | Estado |
+|---|---|---|---|---|---|---|
+| O17 | *Rust for Rustaceans: Idiomatic Programming for Experienced Developers* | Jon Gjengset | 1.ª ed. · No Starch Press · 2021 | No | General | ☐ |
+| O18 | *The Rustonomicon* | The Rust Project Developers | Edición en línea · `doc.rust-lang.org/nomicon` | Sí | 04, 07, 08 | ☐ |
+| O19 | *The Embedonomicon* | Rust Embedded Working Group | Edición en línea · `docs.rust-embedded.org/embedonomicon` | Sí | 00, 01, 09 | ☐ |
+
+**Concurrencia**
+
+| # | Título | Autores | Edición · Editorial · Año | Gratis | Lecciones | Estado |
+|---|---|---|---|---|---|---|
+| O20 | *The Art of Multiprocessor Programming* | Maurice Herlihy, Nir Shavit, Victor Luchangco, Michael Spear | 2.ª ed. · Morgan Kaufmann · 2020 | No | 08, 10 | ☐ |
+
+**Almacenamiento**
+
+| # | Título | Autores | Edición · Editorial · Año | Gratis | Lecciones | Estado |
+|---|---|---|---|---|---|---|
+| O21 | *Practical File System Design with the Be File System* | Dominic Giampaolo | 1.ª ed. · Morgan Kaufmann · 1999 | Sí (PDF del autor) | 13 | ☐ |
+
+**Redes**
+
+| # | Título | Autores | Edición · Editorial · Año | Gratis | Lecciones | Estado |
+|---|---|---|---|---|---|---|
+| O22 | *TCP/IP Illustrated, Volume 2: The Implementation* | Gary R. Wright, W. Richard Stevens | 1.ª ed. · Addison-Wesley · 1995 | No | 14 | ☐ |
+| O23 | *UNIX Network Programming, Volume 1: The Sockets Networking API* | W. Richard Stevens, Bill Fenner, Andrew M. Rudoff | 3.ª ed. · Addison-Wesley · 2003 | No | 14 | ☐ |
+
+**Rendimiento**
+
+| # | Título | Autores | Edición · Editorial · Año | Gratis | Lecciones | Estado |
+|---|---|---|---|---|---|---|
+| O24 | *Systems Performance: Enterprise and the Cloud* | Brendan Gregg | 2.ª ed. · Addison-Wesley · 2020 | No | 15 | ☐ |
